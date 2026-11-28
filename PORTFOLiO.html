@@ -1,0 +1,1089 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="แฟ้มสะสมผลงานนักเรียนด้านดิจิทัลอาร์ต">
+<title>My Portfolio — Student Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#ef8db5;
+  --deep:#d85f91;
+  --pale:#fff0f6;
+  --ink:#211d21;
+  --muted:#817780;
+  --paper:#fffafb;
+  --line:#f1e4eb;
+  --shadow:0 14px 40px rgba(82,39,59,.08);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'Prompt',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.wrap {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+header {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:20;
+  background:#ffffffed;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #f4eaf0;
+}
+
+nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.logo span {
+  color:var(--deep);
+}
+
+.nav {
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+.nav a {
+  font-size:13px;
+  color:#5e555d;
+  transition:.2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  color:var(--deep);
+}
+
+.menu {
+  display:none;
+  border:0;
+  background:none;
+  font-size:26px;
+}
+
+section {
+  scroll-margin-top:75px;
+  padding:96px 0;
+}
+
+.kicker {
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--deep);
+  font-weight:600;
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.heading h2 {
+  font-size:32px;
+  margin-top:5px;
+}
+
+.heading h2:after {
+  content:"";
+  display:block;
+  width:48px;
+  height:4px;
+  background:var(--pink);
+  border-radius:5px;
+  margin:10px auto;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:11px 22px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:500;
+  transition:.25s;
+  border:1px solid transparent;
+}
+
+.primary {
+  background:var(--ink);
+  color:white;
+}
+
+.primary:hover {
+  background:var(--deep);
+  transform:translateY(-3px);
+}
+
+.secondary {
+  background:white;
+  border-color:var(--line);
+}
+
+.secondary:hover {
+  border-color:var(--pink);
+  color:var(--deep);
+}
+
+/* HOME */
+
+#home {
+  min-height:100vh;
+  padding-top:130px;
+  display:grid;
+  align-items:center;
+  background:
+    radial-gradient(circle at 83% 25%,#ffe0ed 0,transparent 25%),
+    radial-gradient(circle at 8% 85%,#fff0f6 0,transparent 28%);
+}
+
+.hero {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:55px;
+}
+
+.pill {
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:30px;
+  background:var(--pale);
+  color:var(--deep);
+  font-size:12px;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-size:clamp(42px,6vw,68px);
+  line-height:1.18;
+  letter-spacing:-2px;
+}
+
+.hero h1 span {
+  color:var(--deep);
+}
+
+.hero p {
+  max-width:520px;
+  color:var(--muted);
+  font-size:14px;
+  margin:20px 0 28px;
+}
+
+.actions {
+  display:flex;
+  gap:11px;
+  flex-wrap:wrap;
+}
+
+.visual {
+  height:410px;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.avatar {
+  width:290px;
+  height:350px;
+  border-radius:150px 150px 35px 35px;
+  background:linear-gradient(145deg,#f8b4ce,#ffe8f1);
+  border:9px solid white;
+  box-shadow:var(--shadow);
+  display:grid;
+  place-items:center;
+  font-size:100px;
+  position:relative;
+}
+
+.avatar:after {
+  content:none;
+}
+
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:inherit;
+  display:block;
+}
+
+.float {
+  position:absolute;
+  background:white;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:10px 15px;
+  border-radius:15px;
+  font-size:12px;
+}
+
+.f1 {
+  top:48px;
+  left:0;
+}
+
+.f2 {
+  bottom:52px;
+  right:0;
+}
+
+/* PREFACE */
+
+#preface,
+#portfolio,
+#certificates {
+  background:white;
+}
+
+.paper {
+  max-width:850px;
+  margin:auto;
+  padding:42px 48px;
+  background:var(--pale);
+  border-radius:25px;
+}
+
+.paper .quote {
+  font-size:48px;
+  color:var(--pink);
+  line-height:1;
+}
+
+.paper p {
+  font-size:14px;
+  color:#655b63;
+  margin:12px 0;
+}
+
+.signature {
+  text-align:right;
+  color:var(--deep);
+  font-weight:600;
+  margin-top:22px;
+}
+
+/* ABOUT */
+
+.about {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:45px;
+  align-items:center;
+}
+
+.profile {
+  background:var(--ink);
+  color:white;
+  text-align:center;
+  padding:35px 25px;
+  border-radius:25px;
+}
+
+.profile .round {
+  width:170px;
+  height:170px;
+  margin:0 auto 17px;
+  background:var(--pale);
+  border-radius:50%;
+  display:block;
+  overflow:hidden;
+  border:4px solid rgba(255,255,255,.85);
+}
+
+.profile .round img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.profile p {
+  font-size:12px;
+  color:#cfc5cc;
+}
+
+.about-copy h3 {
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.about-copy>p {
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+.facts {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.fact {
+  padding:13px 15px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  font-size:13px;
+}
+
+.fact b {
+  display:block;
+  color:var(--deep);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.skills {
+  margin-top:22px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.tags {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.tags span {
+  background:var(--pale);
+  color:#b64f7a;
+  padding:6px 13px;
+  border-radius:25px;
+  font-size:11px;
+  font-weight:500;
+}
+
+/* PORTFOLIO */
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:.25s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+}
+
+.thumb {
+  height:165px;
+  background:linear-gradient(135deg,#ffe3ee,#f3a6c5);
+  display:grid;
+  place-items:center;
+  font-size:53px;
+}
+
+.cardbody {
+  padding:20px;
+}
+
+.category {
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:var(--deep);
+  font-weight:600;
+}
+
+.card h3 {
+  font-size:16px;
+  margin:5px 0;
+}
+
+.card p {
+  font-size:12px;
+  color:var(--muted);
+  min-height:62px;
+}
+
+.link {
+  display:inline-block;
+  margin-top:12px;
+  color:var(--deep);
+  font-size:12px;
+  font-weight:600;
+}
+
+/* ACTIVITIES */
+
+.activity {
+  padding:23px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+
+.icon {
+  width:50px;
+  height:50px;
+  border-radius:15px;
+  background:var(--pale);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  margin-bottom:15px;
+}
+
+.activity h3 {
+  font-size:15px;
+  margin-bottom:7px;
+}
+
+.activity p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.date {
+  display:inline-block;
+  margin-top:13px;
+  padding:4px 11px;
+  background:var(--pale);
+  color:var(--deep);
+  font-size:10px;
+  border-radius:20px;
+}
+
+/* CERTIFICATES */
+
+.cert {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:17px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.certimg {
+  height:155px;
+  background:linear-gradient(135deg,#ffe4ef,#f8c1d7);
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:48px;
+  color:var(--deep);
+  margin-bottom:14px;
+}
+
+.cert h3 {
+  font-size:14px;
+}
+
+.cert p {
+  font-size:11px;
+  color:var(--muted);
+  margin:4px 0 12px;
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--ink);
+  color:white;
+  padding:55px 0 20px;
+  text-align:center;
+}
+
+footer h2 {
+  font-size:27px;
+}
+
+footer h2 span {
+  color:var(--pink);
+}
+
+footer p {
+  font-size:12px;
+  color:#c9bdc6;
+  margin:9px 0 23px;
+}
+
+.contacts {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.contacts a {
+  border:1px solid #5b5059;
+  padding:8px 16px;
+  border-radius:25px;
+  font-size:11px;
+}
+
+.contacts a:hover {
+  background:var(--deep);
+  border-color:var(--deep);
+}
+
+.copy {
+  border-top:1px solid #443a42;
+  margin-top:35px;
+  padding-top:18px;
+  color:#a99da6;
+  font-size:10px;
+}
+
+.top {
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:43px;
+  height:43px;
+  border:0;
+  border-radius:50%;
+  background:var(--deep);
+  color:white;
+  font-size:20px;
+  display:none;
+  cursor:pointer;
+  z-index:10;
+}
+
+.top.show {
+  display:block;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(18px);
+  transition:.65s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .nav {
+    gap:13px;
+  }
+
+  .nav a {
+    font-size:11px;
+  }
+
+  .grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px) {
+  section {
+    padding:75px 0;
+  }
+
+  .menu {
+    display:block;
+  }
+
+  .nav {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:10px 5%;
+    box-shadow:var(--shadow);
+    flex-direction:column;
+    gap:0;
+  }
+
+  .nav.open {
+    display:flex;
+  }
+
+  .nav a {
+    display:block;
+    padding:11px;
+    font-size:14px;
+  }
+
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:25px;
+  }
+
+  .hero p {
+    margin:18px auto 25px;
+  }
+
+  .actions {
+    justify-content:center;
+  }
+
+  .visual {
+    height:340px;
+  }
+
+  .avatar {
+    width:235px;
+    height:285px;
+    font-size:78px;
+  }
+
+  .f1 {
+    left:0;
+  }
+
+  .f2 {
+    right:0;
+  }
+
+  .heading h2 {
+    font-size:27px;
+  }
+
+  .paper {
+    padding:30px 23px;
+  }
+
+  .about {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .facts {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .card p {
+    min-height:0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior:auto;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="wrap">
+<a class="logo" href="#home">MY<span>PORTFOLIO</span>.</a>
+
+<button class="menu" id="menu" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+
+<ul class="nav" id="nav">
+<li><a href="#home">หน้าแรก</a></li>
+<li><a href="#preface">คำนำ</a></li>
+<li><a href="#about">แนะนำตัว</a></li>
+<li><a href="#portfolio">ผลงาน</a></li>
+<li><a href="#activities">กิจกรรม</a></li>
+<li><a href="#certificates">เกียรติบัตร</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home">
+<div class="wrap hero">
+
+<div class="reveal">
+<span class="pill">✦ WELCOME TO MY WORLD</span>
+
+<h1>Hello,<br>I'm <span>Pimchanok Thongboon.</span></h1>
+
+<p>
+ยินดีต้อนรับสู่พื้นที่รวบรวมตัวตน ความคิดสร้างสรรค์ และผลงานดิจิทัลอาร์ตของฉัน
+</p>
+
+<div class="actions">
+<a class="btn primary" href="#portfolio">สำรวจผลงาน ↗</a>
+<a class="btn secondary" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+</div>
+
+<div class="visual reveal">
+<span class="float f1">♡ Creative mind</span>
+<div class="avatar">
+<img src="1.jpg" alt="ภาพหน้าหลักของพิมพ์ชนก">
+</div>
+<span class="float f2">✦ Keep learning</span>
+</div>
+
+</div>
+</section>
+
+<!-- PREFACE -->
+<section id="preface">
+<div class="wrap">
+
+<div class="heading reveal">
+<span class="kicker">A LITTLE INTRODUCTION</span>
+<h2>คำนำ</h2>
+</div>
+
+<div class="paper reveal">
+<div class="quote">“</div>
+
+<p>
+แฟ้มสะสมผลงาน (E-Portfolio) ฉบับนี้จัดทำขึ้นเพื่อรวบรวมประวัติส่วนตัว ความรู้ ความสามารถ ผลงาน กิจกรรม และเกียรติบัตรที่ได้รับจากการศึกษาและการเข้าร่วมกิจกรรมต่าง ๆ
+</p>
+
+<p>
+ข้าพเจ้ามีความสนใจด้านดิจิทัลอาร์ต จึงมุ่งมั่นที่จะเรียนรู้ พัฒนาทักษะ และสร้างสรรค์ผลงานใหม่ ๆ เพื่อนำความรู้ไปประยุกต์ใช้ในอนาคต
+</p>
+
+<p>
+หวังเป็นอย่างยิ่งว่าแฟ้มสะสมผลงานฉบับนี้จะช่วยให้ผู้อ่านได้รู้จักตัวตน ความตั้งใจ และพัฒนาการของข้าพเจ้าได้ดียิ่งขึ้น
+</p>
+
+<div class="signature">ขอบคุณที่เข้าชม ♡</div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="wrap">
+
+<div class="heading reveal">
+<span class="kicker">GET TO KNOW ME</span>
+<h2>แนะนำตัว</h2>
+</div>
+
+<div class="about">
+
+<div class="profile reveal">
+<div class="round">
+<img src="2.jpg" alt="ภาพแนะนำตัวของพิมพ์ชนก">
+</div>
+
+<h3>พิมพ์ชนก ทองบุญ</h3>
+<p>Creativity · Imagination · Interactive</p>
+</div>
+
+<div class="about-copy reveal">
+
+<h3>สวัสดี ยินดีที่ได้รู้จัก!</h3>
+
+<p>
+ฉันเป็นนักเรียนที่สนใจดิจิทัลอาร์ต และการออกแบบตัวละคร ชอบเรียนรู้สิ่งใหม่ ๆ และนำความคิดสร้างสรรค์มาพัฒนาเป็นผลงานที่ใช้งานได้จริง
+</p>
+
+<div class="facts">
+<div class="fact"><b>NAME</b>พิมพ์ชนก ทองบุญ</div>
+<div class="fact"><b>EDUCATION</b>มัธยมศึกษาตอนปลาย</div>
+<div class="fact"><b>SCHOOL</b>ธัญรัตน์</div>
+<div class="fact"><b>INTEREST</b>ART & DESIGN</div>
+</div>
+
+<div class="skills">
+MY SKILLS
+
+<div class="tags">
+<span>Digital Art</span>
+<span>Graphic Design</span>
+<span>Characters Design</span>
+<span>Japanese</span>
+<span>English</span>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+<div class="wrap">
+
+<div class="heading reveal">
+<span class="kicker">SELECTED PROJECTS</span>
+<h2>ผลงานของฉัน</h2>
+</div>
+
+<div class="grid">
+
+<article class="card reveal">
+<div class="thumb">🧑‍🎨</div>
+<div class="cardbody">
+<span class="category">DIGITAL ART</span>
+<h3>Digital Illustration</h3>
+<p>สร้างสรรค์ภาพประกอบดิจิทัล ฝึกใช้สี แสง เงา และองค์ประกอบภาพเพื่อถ่ายทอดอารมณ์</p>
+<a class="link" href="#" onclick="alert('เพิ่มลิงก์ผลงานจริงได้ที่นี่');return false">ชมผลงาน ↗</a>
+</div>
+</article>
+
+<article class="card reveal">
+<div class="thumb">🎭</div>
+<div class="cardbody">
+<span class="category">CHARACTER DESIGN</span>
+<h3>Character Design</h3>
+<p>ออกแบบตัวละครตั้งแต่แนวคิด รูปร่าง เสื้อผ้า สี และบุคลิกเฉพาะตัว</p>
+<a class="link" href="#" onclick="alert('เพิ่มลิงก์ผลงานจริงได้ที่นี่');return false">ชมผลงาน ↗</a>
+</div>
+</article>
+
+<article class="card reveal">
+<div class="thumb">🖼️</div>
+<div class="cardbody">
+<span class="category">GRAPHIC DESIGN</span>
+<h3>Poster & Graphic Design</h3>
+<p>ออกแบบโปสเตอร์และสื่อประชาสัมพันธ์ โดยคำนึงถึงการจัดวางและการสื่อสารด้วยภาพ</p>
+<a class="link" href="#" onclick="alert('เพิ่มลิงก์ผลงานจริงได้ที่นี่');return false">ชมผลงาน ↗</a>
+</div>
+</article>
+
+<article class="card reveal">
+<div class="thumb">✏️</div>
+<div class="cardbody">
+<span class="category">CHARACTER ART</span>
+<h3>Character Sheet</h3>
+<p>รวบรวมมุมมอง สีหน้า เครื่องแต่งกาย และรายละเอียดของตัวละครเพื่อใช้เป็นต้นแบบ</p>
+<a class="link" href="#" onclick="alert('เพิ่มลิงก์ผลงานจริงได้ที่นี่');return false">ชมผลงาน ↗</a>
+</div>
+</article>
+
+<article class="card reveal">
+<div class="thumb">🌸</div>
+<div class="cardbody">
+<span class="category">VISUAL COMMUNICATION</span>
+<h3>Visual & Layout Design</h3>
+<p>ทดลองออกแบบเลย์เอาต์และองค์ประกอบภาพให้สวยงาม อ่านง่าย และมีเอกลักษณ์</p>
+<a class="link" href="#" onclick="alert('เพิ่มลิงก์ผลงานจริงได้ที่นี่');return false">ชมผลงาน ↗</a>
+</div>
+</article>
+
+<article class="card reveal">
+<div class="thumb">🇯🇵</div>
+<div class="cardbody">
+<span class="category">LANGUAGE & CULTURE</span>
+<h3>Japanese Learning Media</h3>
+<p>ออกแบบสื่อประกอบการเรียนภาษาญี่ปุ่น ผสมผสานภาพประกอบและการสื่อสารอย่างสร้างสรรค์</p>
+<a class="link" href="#" onclick="alert('เพิ่มลิงก์ผลงานจริงได้ที่นี่');return false">ชมผลงาน ↗</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+<div class="wrap">
+
+<div class="heading reveal">
+<span class="kicker">MY EXPERIENCES</span>
+<h2>กิจกรรม</h2>
+</div>
+
+<div class="grid">
+
+<article class="activity reveal">
+<div class="icon">🎨</div>
+<h3>ฝึกสร้างสรรค์ผลงานดิจิทัลอาร์ต</h3>
+<p>ฝึกวาดภาพดิจิทัล ทดลองใช้สี แสง เงา และพัฒนาเทคนิคการสร้างภาพประกอบ</p>
+<span class="date">กิจกรรมพัฒนาทักษะ</span>
+</article>
+
+<article class="activity reveal">
+<div class="icon">🧩</div>
+<h3>ฝึกออกแบบตัวละคร</h3>
+<p>พัฒนาแนวคิดและเอกลักษณ์ตัวละคร ตั้งแต่การร่างแบบไปจนถึงการออกแบบรายละเอียด</p>
+<span class="date">กิจกรรมสร้างสรรค์</span>
+</article>
+
+<article class="activity reveal">
+<div class="icon">🖥️</div>
+<h3>เรียนรู้การออกแบบกราฟิก</h3>
+<p>ทดลองออกแบบโปสเตอร์และสื่อกราฟิก ฝึกการจัดองค์ประกอบและการเลือกใช้ตัวอักษร</p>
+<span class="date">กิจกรรมพัฒนาทักษะ</span>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+<div class="wrap">
+
+<div class="heading reveal">
+<span class="kicker">MILESTONES</span>
+<h2>เกียรติบัตร</h2>
+</div>
+
+<div class="grid">
+
+<article class="cert reveal">
+<div class="certimg">🎨</div>
+<h3>เกียรติบัตรด้านดิจิทัลอาร์ต</h3>
+<p>การอบรมหรือประกวดผลงานศิลปะดิจิทัล</p>
+<a class="btn secondary" href="#" onclick="alert('เพิ่มรูปหรือลิงก์เกียรติบัตรจริงได้ที่นี่');return false">ดูเกียรติบัตร ↗</a>
+</article>
+
+<article class="cert reveal">
+<div class="certimg">🖌️</div>
+<h3>เกียรติบัตรด้านการออกแบบกราฟิก</h3>
+<p>การอบรมหรือกิจกรรมด้านการออกแบบ</p>
+<a class="btn secondary" href="#" onclick="alert('เพิ่มรูปหรือลิงก์เกียรติบัตรจริงได้ที่นี่');return false">ดูเกียรติบัตร ↗</a>
+</article>
+
+<article class="cert reveal">
+<div class="certimg">🌏</div>
+<h3>เกียรติบัตรด้านภาษา</h3>
+<p>กิจกรรมหรือการทดสอบภาษาญี่ปุ่นและภาษาอังกฤษ</p>
+<a class="btn secondary" href="#" onclick="alert('เพิ่มรูปหรือลิงก์เกียรติบัตรจริงได้ที่นี่');return false">ดูเกียรติบัตร ↗</a>
+</article>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="wrap">
+
+<h2>Let's <span>Connect!</span></h2>
+<p>ขอบคุณที่แวะเข้ามาชมแฟ้มสะสมผลงานของฉัน</p>
+
+<div class="contacts">
+<a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+<a href="mailto:example@email.com">Email ↗</a>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+</div>
+
+<div class="copy">
+© <span id="year"></span> My E-Portfolio · Made with ♡
+</div>
+
+</div>
+</footer>
+
+<button class="top" id="top" aria-label="กลับไปด้านบน">↑</button>
+
+<script>
+const menu = document.getElementById('menu');
+const nav = document.getElementById('nav');
+
+menu.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menu.textContent = open ? '×' : '☰';
+  menu.setAttribute('aria-expanded', open);
+});
+
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menu.textContent = '☰';
+    menu.setAttribute('aria-expanded', 'false');
+  });
+});
+
+const topBtn = document.getElementById('top');
+
+window.addEventListener('scroll', () => {
+  topBtn.classList.toggle('show', window.scrollY > 400);
+});
+
+topBtn.addEventListener('click', () => {
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sections = document.querySelectorAll('main section[id]');
+const links = document.querySelectorAll('.nav a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+
+  sections.forEach(s => {
+    if (scrollY >= s.offsetTop - 150) {
+      current = s.id;
+    }
+  });
+
+  links.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
